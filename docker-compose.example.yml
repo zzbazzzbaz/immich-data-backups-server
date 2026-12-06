@@ -1,0 +1,20 @@
+services:
+  immich-backup:
+    container_name: immich_backup
+    image: ghcr.io/zzbazzzbaz/immich-data-backups-server:latest
+    env_file:
+      - ./backup.env
+    volumes:
+      - type: bind
+        source: /Volumes/ExternalStorageA/data/immich
+        target: /immich-data
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker-compose.yml
+        target: /immich-config/docker-compose.yml
+        read_only: true
+      - ./backup-state:/state
+      - /etc/localtime:/etc/localtime:ro
+    restart: always

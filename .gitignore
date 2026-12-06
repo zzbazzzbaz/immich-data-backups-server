@@ -1,0 +1,24 @@
+# Secrets & local runtime state
+.env
+*.env
+state/
+*.db
+*.db-wal
+*.db-shm
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# macOS junk
+.DS_Store
+._*
